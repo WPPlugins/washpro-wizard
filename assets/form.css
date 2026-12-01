@@ -1,0 +1,115 @@
+/* WashProWizard form style, version 0.5.4, build 20261105.4 */
+/* WashProWizard form. Inherits your theme's fonts. Colors, corners and sizes come from the variables below,
+   which the plugin sets from your Look and wording settings. Built phone-first: 16px+ text so phones do not
+   zoom, 48px tap targets, and thumb-friendly buttons on small screens. */
+.pwiz-form{--pwiz-accent:#1F5BD6;--pwiz-accent-text:#fff;--pwiz-border:#8c8f94;--pwiz-soft:rgba(0,0,0,.04);--pwiz-radius:8px;--pwiz-card:#fff;--pwiz-error:#b32d2e;--pwiz-max:560px;--pwiz-fs:16px;
+  box-sizing:border-box;width:100%;max-width:var(--pwiz-max);font-size:var(--pwiz-fs);color:var(--pwiz-text,inherit);font-family:var(--pwiz-font,inherit);line-height:1.45;
+  -webkit-tap-highlight-color:transparent;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+.pwiz-form *,.pwiz-form *::before,.pwiz-form *::after{box-sizing:border-box}
+.pwiz-form [hidden]{display:none!important}
+
+.pwiz-form .pwiz-progress{margin:0 0 20px}
+.pwiz-form .pwiz-bar{height:6px;background:var(--pwiz-soft);border-radius:3px;overflow:hidden}
+.pwiz-form .pwiz-bar-fill{display:block;height:100%;width:0;background:var(--pwiz-accent);transition:width .25s ease}
+.pwiz-form .pwiz-progress-label{margin:0;font-size:.9em;opacity:.75;white-space:nowrap}
+.pwiz-form .pwiz-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 8px}
+.pwiz-form .pwiz-formtitle{margin:0;font-weight:700;font-size:1.25em;line-height:1.2}
+.pwiz-form .pwiz-lead{margin:0 0 4px;opacity:.85}
+.pwiz-form.pwiz-no-progress .pwiz-bar,.pwiz-form.pwiz-no-progress .pwiz-progress-label{display:none}
+
+.pwiz-form .pwiz-title{margin:0 0 6px;font-size:1.35em;line-height:1.25;color:inherit}
+.pwiz-form .pwiz-title:focus{outline:none}
+.pwiz-form .pwiz-sub{margin:0 0 16px;opacity:.75}
+
+.pwiz-form label{display:block;font-weight:600}
+.pwiz-form input[type=text],.pwiz-form input[type=email],.pwiz-form input[type=tel],.pwiz-form input[type=number],.pwiz-form select,.pwiz-form textarea{
+  display:block;width:100%;max-width:100%;min-height:48px;font:inherit;font-size:max(16px,1em);padding:12px;margin-top:4px;
+  border:1px solid var(--pwiz-border);border-radius:var(--pwiz-radius);background:var(--pwiz-card);color:inherit;-webkit-appearance:none;appearance:none}
+.pwiz-form select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 15px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:38px}
+.pwiz-form textarea{min-height:110px;resize:vertical}
+.pwiz-form .pwiz-field{margin:12px 0}
+.pwiz-form .pwiz-sg-field{position:relative}
+.pwiz-form .pwiz-sg-pop{position:absolute;left:0;right:0;z-index:30;background:var(--pwiz-card);color:inherit;border:1px solid var(--pwiz-border);border-radius:var(--pwiz-radius);box-shadow:0 8px 24px rgba(0,0,0,.18);overflow:hidden}
+.pwiz-form .pwiz-sg-pop[hidden],.pwiz-form .pwiz-sg-list[hidden]{display:none}
+.pwiz-form .pwiz-sg-list{margin:0;padding:4px 0;list-style:none;max-height:min(280px,44vh);overflow:auto}
+.pwiz-form .pwiz-sg-list li[role=option]{margin:0;padding:12px 14px;cursor:pointer;line-height:1.35}
+.pwiz-form .pwiz-sg-list li[role=option]:hover,.pwiz-form .pwiz-sg-list li[role=option][aria-selected=true]{background:var(--pwiz-soft);box-shadow:inset 3px 0 0 var(--pwiz-accent)}
+.pwiz-form .pwiz-sg-credit{margin:0;padding:6px 14px 8px;font-size:.75em;opacity:.7;border-top:1px solid var(--pwiz-soft)}
+.pwiz-form .pwiz-sg-credit a{color:inherit;text-decoration:underline}
+.pwiz-form .pwiz-sg-status{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pwiz-form fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+.pwiz-form legend{font-weight:600;margin-bottom:6px;padding:0}
+.pwiz-form .pwiz-check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:10px 0;min-height:32px}
+.pwiz-form .pwiz-check input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--pwiz-accent)}
+.pwiz-form .pwiz-included{margin:12px 0 0;opacity:.8}
+
+/* Card-style options: big tap targets for phones. */
+.pwiz-form .pwiz-card{display:flex;align-items:center;gap:12px;margin:8px 0;padding:14px;min-height:52px;border:1px solid var(--pwiz-border);border-radius:var(--pwiz-radius);font-weight:600;cursor:pointer;background:var(--pwiz-card);touch-action:manipulation}
+.pwiz-form .pwiz-card input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--pwiz-accent)}
+.pwiz-form .pwiz-card.is-checked{border-color:var(--pwiz-accent);box-shadow:0 0 0 1px var(--pwiz-accent);background:var(--pwiz-soft)}
+
+.pwiz-form .pwiz-nav{display:flex;gap:10px;margin-top:18px}
+.pwiz-form .pwiz-next,.pwiz-form .pwiz-submit{flex:1;min-height:52px;background:var(--pwiz-accent);color:var(--pwiz-accent-text);border:0;border-radius:var(--pwiz-radius);padding:14px 20px;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+.pwiz-form .pwiz-back,.pwiz-form .pwiz-again,.pwiz-form .pwiz-sitelink{min-height:52px;background:transparent;color:inherit;border:1px solid var(--pwiz-border);border-radius:var(--pwiz-radius);padding:14px 18px;font:inherit;cursor:pointer;touch-action:manipulation}
+.pwiz-form .pwiz-submit[disabled]{opacity:.6;cursor:wait}
+.pwiz-form :focus-visible{outline:3px solid var(--pwiz-accent);outline-offset:2px}
+
+.pwiz-form .pwiz-msg{min-height:1.2em;margin:10px 0 0;color:var(--pwiz-error);font-weight:600}
+.pwiz-form .pwiz-range{margin:4px 0 8px;font-size:2em;font-weight:700;line-height:1.15}
+.pwiz-form .pwiz-hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* Card around the form (premium option). */
+.pwiz-form.pwiz-panel{padding:24px;border:1px solid var(--pwiz-border);border-radius:calc(var(--pwiz-radius) + 4px);background:var(--pwiz-card);box-shadow:0 6px 24px rgba(0,0,0,.08)}
+
+.pwiz-form a.pwiz-sitelink{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}
+/* Phones: stack the buttons so the main one sits under the thumb. */
+@media (max-width:480px){
+  .pwiz-form .pwiz-nav{flex-direction:column-reverse}
+  .pwiz-form .pwiz-nav button,.pwiz-form .pwiz-nav a.pwiz-sitelink{width:100%}
+  .pwiz-form .pwiz-range{font-size:1.75em}
+  .pwiz-form.pwiz-panel{padding:16px}
+}
+@media (hover:hover){.pwiz-form .pwiz-card:hover{border-color:var(--pwiz-accent)}.pwiz-form .pwiz-next:hover,.pwiz-form .pwiz-submit:hover{filter:brightness(.94)}}
+@media (prefers-reduced-motion:reduce){.pwiz-form .pwiz-bar-fill{transition:none}}
+@media (forced-colors:active){.pwiz-form .pwiz-card.is-checked{outline:2px solid Highlight}}
+
+.pwiz-form fieldset.pwiz-field{border:0;margin:14px 0;padding:0;min-width:0}.pwiz-form fieldset.pwiz-field legend{font-weight:700;padding:0;margin-bottom:4px}
+.pwiz-form .pwiz-size span{display:flex;flex-direction:column;gap:2px}.pwiz-form .pwiz-size small{font-weight:400;opacity:.75}
+
+.pwiz-form{--pwiz-star:#F5B301}
+.pwiz-form .pwiz-reviews{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;margin:12px 0 0;padding:8px 12px;background:var(--pwiz-soft);border:1px solid var(--pwiz-border);border-radius:calc(var(--pwiz-radius) + 4px);line-height:1.3}
+.pwiz-form .pwiz-rv-stars{display:block;flex:none;width:94px}
+.pwiz-form .pwiz-rv-svg{display:block;width:100%;height:auto}
+.pwiz-form .pwiz-rv-off{fill:currentColor;opacity:.22}
+.pwiz-form .pwiz-rv-on{fill:var(--pwiz-star)}
+.pwiz-form .pwiz-rv-num{font-weight:800;font-size:1.2em}
+.pwiz-form .pwiz-rv-txt{font-size:.92em;opacity:.85}
+.pwiz-form .pwiz-rv-link{display:inline-flex;align-items:center;min-height:28px;margin-left:auto;font-size:.92em;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:420px){.pwiz-form .pwiz-rv-link{margin-left:0;flex-basis:100%}}
+.pwiz-form .screen-reader-text{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 0.5.2: Trustpilot TrustBox inside the reviews badge. The widget's fallback link is hidden, so nothing shows if the widget cannot load. */
+.pwiz-form .pwiz-reviews-tp{display:block;padding:0;background:none;border:0;min-height:0}.pwiz-form .pwiz-reviews-tp .trustpilot-widget>a{display:none}
+.pwiz-form .pwiz-opt{font-weight:400}
+
+/* 0.5.3: "Tell Us About Your Home" picture cards, the property-record question (Premium), and the needs-review result. */
+.pwiz-form .pwiz-hc-grid{display:grid;gap:8px}
+.pwiz-form .pwiz-hc-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pwiz-form .pwiz-hc-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pwiz-form .pwiz-hc-card{position:relative;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;margin:0;padding:12px 8px 10px;min-height:96px}
+.pwiz-form .pwiz-hc-card input{position:absolute;top:8px;left:8px;width:20px;height:20px}
+.pwiz-form .pwiz-hc-img{display:block;width:64px;height:48px;color:var(--pwiz-accent);flex:none}
+.pwiz-form .pwiz-hc-card span{display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.pwiz-form .pwiz-hc-card small{font-weight:400;opacity:.75;font-size:.85em}
+.pwiz-form .pwiz-hint{margin:0 0 6px;opacity:.75;font-weight:400}
+.pwiz-form .pwiz-file input[type=file]{display:block;width:100%;margin:4px 0 10px;padding:10px;min-height:48px;border:1px dashed var(--pwiz-border);border-radius:var(--pwiz-radius);font:inherit;font-weight:400;background:var(--pwiz-card)}
+.pwiz-form .pwiz-reassure{margin:14px 0 0;padding:10px 12px;background:var(--pwiz-soft);border-radius:var(--pwiz-radius);font-size:.95em}
+.pwiz-form .pwiz-record{margin:0 0 12px;padding:12px 14px;border:1px solid var(--pwiz-accent);border-radius:var(--pwiz-radius);background:var(--pwiz-soft);font-weight:600}
+.pwiz-form .pwiz-record-q{margin:0 0 10px}
+.pwiz-form .pwiz-record-btns{display:flex;flex-wrap:wrap;gap:8px}
+.pwiz-form .pwiz-record-btns button{min-height:44px;padding:10px 14px;border-radius:var(--pwiz-radius);font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--pwiz-accent)}
+.pwiz-form .pwiz-record-yes{background:var(--pwiz-accent);color:var(--pwiz-accent-text)}
+.pwiz-form .pwiz-record-no{background:transparent;color:inherit}
+.pwiz-form .pwiz-review-label{display:inline-block;margin:0 0 6px;padding:4px 10px;border-radius:999px;background:var(--pwiz-soft);border:1px solid var(--pwiz-border);font-weight:700;font-size:.9em}
+.pwiz-form a.pwiz-callbtn{display:flex;align-items:center;justify-content:center;min-height:52px;margin:12px 0 0;padding:14px 20px;border-radius:var(--pwiz-radius);background:var(--pwiz-accent);color:var(--pwiz-accent-text);font-weight:700;text-decoration:none}
+@media (max-width:380px){.pwiz-form .pwiz-hc-3{grid-template-columns:repeat(2,minmax(0,1fr))}.pwiz-form .pwiz-hc-2{grid-template-columns:1fr}}

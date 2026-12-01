@@ -1,0 +1,254 @@
+/* WashProWizard admin style, version 0.4.0, build 20261103.6 */
+/*
+ * WashProWizard admin look. Loaded only on WashProWizard screens (quotes, dashboard, settings, export, schedule, setup).
+ * Same design language as washprowizard.com: deep navy band, cobalt and cyan accents, white cards with large rounded
+ * corners, pill buttons and condensed bold headings. Everything is scoped under body.pwiz-ui so no other screen changes.
+ * Fonts are the visitor's own (no web font is downloaded): Barlow Semi Condensed if installed, else Arial Narrow.
+ */
+body.pwiz-ui {
+	--pw-deep: #0B2A6B; --pw-cobalt: #1F5BD6; --pw-cyan: #0092B3; --pw-light: #5FD4F0; --pw-pale: #C9D6F5; --pw-soft: #F3F7FF;
+	--pw-ink: #111827; --pw-slate: #4A5568; --pw-line: #DCE4F5; --pw-ok: #14703F; --pw-warn: #8A5A00; --pw-bad: #B32D2E;
+	--pw-font: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+	--pw-shadow: 0 1px 2px rgba(11, 42, 107, .05), 0 8px 24px rgba(11, 42, 107, .06);
+	background: var(--pw-soft);
+}
+body.pwiz-ui #wpwrap, body.pwiz-ui #wpcontent, body.pwiz-ui #wpbody { background: var(--pw-soft); }
+body.pwiz-ui #wpbody-content { padding-bottom: 48px; }
+body.pwiz-ui #wpfooter { color: var(--pw-slate); }
+
+/* ---------- Brand band ---------- */
+.pwiz-band { position: relative; z-index: 2; background: var(--pw-deep); margin: 0 0 0 -20px; padding: 0 24px; box-shadow: 0 1px 0 rgba(255, 255, 255, .08), 0 6px 18px rgba(4, 18, 46, .18); }
+.pwiz-band__in { display: flex; align-items: center; gap: 14px; min-height: 68px; flex-wrap: wrap; }
+.pwiz-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font: 500 30px/1 var(--pw-font); letter-spacing: .01em; }
+.pwiz-brand b { font-weight: 800; }
+.pwiz-brand:hover, .pwiz-brand:focus { color: #fff; }
+.pwiz-brand svg { width: 38px; height: auto; display: block; }
+.pwiz-plan { font: 700 11px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .14); color: #fff; }
+.pwiz-plan--premium { background: var(--pw-light); color: var(--pw-deep); }
+.pwiz-band__sp { flex: 1; }
+.pwiz-band a.pwiz-band__link { color: #fff; text-decoration: none; font-weight: 600; padding: 9px 12px; border-radius: 8px; }
+.pwiz-band a.pwiz-band__link:hover, .pwiz-band a.pwiz-band__link:focus { background: rgba(255, 255, 255, .12); color: #fff; }
+.pwiz-band a.pwiz-band__cta { background: var(--pw-light); color: var(--pw-deep); font-weight: 800; padding: 10px 20px; border-radius: 999px; text-decoration: none; }
+.pwiz-band a.pwiz-band__cta:hover, .pwiz-band a.pwiz-band__cta:focus { background: #fff; color: var(--pw-deep); }
+.pwiz-band a:focus-visible { outline: 3px solid var(--pw-light); outline-offset: 2px; }
+@media (max-width: 782px) { .pwiz-band { margin-left: -10px; padding: 0 14px; } .pwiz-brand { font-size: 24px; } }
+/* On small phones WordPress lays its admin bar over the top of the page and only moves its own content down, so the band keeps 46px (the bar's height) plus a little room of navy of its own at the top. */
+@media (max-width: 600px) { .pwiz-band { padding-top: 58px; } }
+
+/* ---------- Headings ---------- */
+body.pwiz-ui .wrap > h1, body.pwiz-ui .wrap h1.wp-heading-inline { font: 800 36px/1.12 var(--pw-font); color: var(--pw-deep); margin: 26px 0 16px; padding: 0; letter-spacing: .005em; }
+body.pwiz-ui .wrap h2 { font: 700 25px/1.2 var(--pw-font); color: var(--pw-deep); margin: 30px 0 12px; padding: 0; }
+body.pwiz-ui .wrap h3 { font: 700 20px/1.25 var(--pw-font); color: var(--pw-deep); }
+body.pwiz-ui .wrap h4 { color: var(--pw-deep); font-weight: 700; }
+body.pwiz-ui .wrap a { color: var(--pw-cobalt); }
+body.pwiz-ui .wrap a:hover { color: var(--pw-deep); }
+body.pwiz-ui .wrap p.description, body.pwiz-ui .wrap .description { color: var(--pw-slate); }
+
+/* ---------- Cards ---------- */
+body.pwiz-ui .postbox, body.pwiz-ui .pwiz-dash .pwiz-card2, body.pwiz-ui .pwiz-dash .pwiz-funnel, body.pwiz-ui .pwiz-dash .pwiz-empty, body.pwiz-ui .pwiz-dash .pwiz-trend,
+body.pwiz-ui .pwiz-upsell { background: #fff; border: 1px solid var(--pw-line); border-radius: 16px; box-shadow: var(--pw-shadow); }
+body.pwiz-ui .postbox { overflow: hidden; }
+body.pwiz-ui .postbox .postbox-header { border-bottom: 1px solid var(--pw-line); background: #fff; }
+body.pwiz-ui .postbox .hndle, body.pwiz-ui .postbox h2.hndle { font: 700 19px/1.3 var(--pw-font); color: var(--pw-deep); padding: 14px 18px; margin: 0; }
+body.pwiz-ui .postbox .inside { padding: 4px 18px 16px; }
+
+/* ---------- Dashboard ---------- */
+body.pwiz-ui .pwiz-dash .pwiz-cards { gap: 16px; margin-bottom: 14px; }
+body.pwiz-ui .pwiz-dash .pwiz-card2 { padding: 20px 22px; }
+body.pwiz-ui .pwiz-dash .pwiz-card2 .v { font: 800 44px/1 var(--pw-font); color: var(--pw-cobalt); }
+body.pwiz-ui .pwiz-dash .pwiz-card2 .t { color: var(--pw-deep); font-weight: 700; margin-top: 8px; }
+body.pwiz-ui .pwiz-dash .pwiz-card2 .s { color: var(--pw-slate); font-size: 13px; }
+body.pwiz-ui .pwiz-dash .pwiz-funnel { padding: 10px 22px; }
+body.pwiz-ui .pwiz-dash .pwiz-row { border-bottom: 1px solid #EEF2FA; padding: 11px 0; }
+body.pwiz-ui .pwiz-dash .pwiz-row .barwrap { background: #E8EFFF; border-radius: 999px; height: 30px; }
+body.pwiz-ui .pwiz-dash .pwiz-row .bar { background: linear-gradient(90deg, var(--pw-cobalt), #3D78F0); border-radius: 999px; }
+body.pwiz-ui .pwiz-dash .pwiz-row .count { top: 4px; left: 8px; background: var(--pw-deep); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 12px; line-height: 22px; text-shadow: none; }
+body.pwiz-ui .pwiz-dash .pwiz-row .conv { color: var(--pw-slate); }
+body.pwiz-ui .pwiz-dash .pwiz-row .drop { color: var(--pw-bad); }
+body.pwiz-ui .pwiz-dash .pwiz-row.worst { background: #FDF2F2; border-radius: 10px; margin: 0 -22px; padding-left: 22px; padding-right: 22px; }
+body.pwiz-ui .pwiz-dash .pwiz-note { background: rgba(31, 91, 214, .06); border: 0; border-left: 4px solid var(--pw-cobalt); border-radius: 0 12px 12px 0; padding: 14px 18px; color: var(--pw-ink); }
+body.pwiz-ui .pwiz-dash .pwiz-trend { padding: 14px; }
+body.pwiz-ui .pwiz-dash .pwiz-trend .b { background: var(--pw-cobalt); border-radius: 4px 4px 0 0; }
+body.pwiz-ui .pwiz-dash .pwiz-filters { margin: 4px 0 20px; }
+body.pwiz-ui .pwiz-dash .pwiz-pill { border: 2px solid var(--pw-pale); border-radius: 999px; padding: 6px 16px; font-weight: 700; color: var(--pw-deep); background: #fff; text-decoration: none; }
+body.pwiz-ui .pwiz-dash .pwiz-pill:hover { border-color: var(--pw-cobalt); color: var(--pw-cobalt); }
+body.pwiz-ui .pwiz-dash .pwiz-pill.on { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; }
+body.pwiz-ui .pwiz-dash table.pwiz-tbl { display: table; width: 100%; }
+@media (max-width: 782px) { body.pwiz-ui .pwiz-dash table.pwiz-tbl { display: block; overflow-x: auto; } }
+body.pwiz-ui .pwiz-dash table.striped > tbody > :nth-child(odd) { background: #fff; }
+body.pwiz-ui .pwiz-dash table.striped > tbody > :nth-child(even) { background: #F8FAFF; }
+body.pwiz-ui .pwiz-dash table { background: #fff; border: 1px solid var(--pw-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: var(--pw-shadow); }
+body.pwiz-ui .pwiz-dash table th { background: #EEF3FF; color: var(--pw-deep); font-weight: 700; padding: 12px 16px; border-bottom: 1px solid var(--pw-line); }
+body.pwiz-ui .pwiz-dash table td { padding: 11px 16px; border-bottom: 1px solid #EEF2FA; }
+body.pwiz-ui .pwiz-dash table tr:last-child td { border-bottom: 0; }
+body.pwiz-ui .pwiz-start { background: #fff; border: 1px solid var(--pw-line); border-radius: 12px; padding: 12px 16px; }
+
+/* ---------- Buttons ---------- */
+body.pwiz-ui .wrap .button, body.pwiz-ui .wrap input.button, body.pwiz-ui .wrap .button.button-secondary {
+	border: 2px solid var(--pw-cobalt); color: var(--pw-cobalt); background: #fff; border-radius: 999px; padding: 0 20px; min-height: 40px; line-height: 36px; font-weight: 700; box-shadow: none; text-shadow: none;
+}
+body.pwiz-ui .wrap .button:hover, body.pwiz-ui .wrap .button:focus { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; }
+body.pwiz-ui .wrap .button-primary, body.pwiz-ui .wrap input.button-primary { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; }
+body.pwiz-ui .wrap .button-primary:hover, body.pwiz-ui .wrap .button-primary:focus { background: var(--pw-deep); border-color: var(--pw-deep); color: #fff; }
+body.pwiz-ui .wrap .button:focus-visible { outline: 3px solid var(--pw-light); outline-offset: 2px; }
+body.pwiz-ui .wrap .button[disabled], body.pwiz-ui .wrap .button.disabled { opacity: .55; }
+body.pwiz-ui .wrap .button-small { min-height: 32px; line-height: 28px; padding: 0 14px; }
+body.pwiz-ui #publishing-action .button-primary, body.pwiz-ui #major-publishing-actions .button-primary { border-radius: 999px; }
+body.pwiz-ui .wrap a.submitdelete, body.pwiz-ui .wrap .button-link-delete { color: var(--pw-bad); }
+
+/* ---------- Fields ---------- */
+body.pwiz-ui .wrap input[type=text], body.pwiz-ui .wrap input[type=email], body.pwiz-ui .wrap input[type=number], body.pwiz-ui .wrap input[type=password], body.pwiz-ui .wrap input[type=url],
+body.pwiz-ui .wrap input[type=tel], body.pwiz-ui .wrap input[type=date], body.pwiz-ui .wrap input[type=time], body.pwiz-ui .wrap input[type=search], body.pwiz-ui .wrap select, body.pwiz-ui .wrap textarea {
+	border: 1px solid var(--pw-pale); border-radius: 10px; min-height: 42px; padding: 6px 12px; box-shadow: none; color: var(--pw-ink); background-color: #fff;
+}
+body.pwiz-ui .wrap textarea { min-height: 80px; }
+body.pwiz-ui .wrap input:focus, body.pwiz-ui .wrap select:focus, body.pwiz-ui .wrap textarea:focus { border-color: var(--pw-cobalt); box-shadow: 0 0 0 3px rgba(31, 91, 214, .2); outline: 0; }
+body.pwiz-ui .wrap input[type=checkbox]:not(.pwiz-switch):checked::before { color: var(--pw-cobalt); }
+body.pwiz-ui .wrap input[type=checkbox]:not(.pwiz-switch):focus, body.pwiz-ui .wrap input[type=radio]:focus { border-color: var(--pw-cobalt); box-shadow: 0 0 0 3px rgba(31, 91, 214, .2); }
+
+/* On/off settings look like switches (still a real checkbox: keyboard and screen readers work as before). */
+body.pwiz-ui .wrap input[type=checkbox].pwiz-switch {
+	-webkit-appearance: none; appearance: none; width: 48px; height: 28px; min-height: 28px; border-radius: 999px; background: #B8C3D9; border: 0; position: relative; cursor: pointer; vertical-align: middle; margin: 0 10px 0 0; transition: background .15s; box-shadow: none; clip-path: none;
+}
+body.pwiz-ui .wrap input[type=checkbox].pwiz-switch::before, body.pwiz-ui .wrap input[type=checkbox].pwiz-switch:checked::before {
+	content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; margin: 0; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .3); transition: transform .15s; float: none; line-height: 1;
+}
+body.pwiz-ui .wrap input[type=checkbox].pwiz-switch:checked { background: var(--pw-cobalt); }
+body.pwiz-ui .wrap input[type=checkbox].pwiz-switch:checked::before { transform: translateX(20px); }
+body.pwiz-ui .wrap input[type=checkbox].pwiz-switch:focus-visible { outline: 3px solid var(--pw-light); outline-offset: 2px; box-shadow: none; }
+
+/* ---------- Settings and other form pages: each section is a card ---------- */
+body.pwiz-ui .wrap .form-table { background: #fff; border: 1px solid var(--pw-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; box-shadow: var(--pw-shadow); margin: 8px 0 0; overflow: hidden; max-width: 1000px; }
+body.pwiz-ui .wrap .form-table th { padding: 20px 24px; width: 240px; color: var(--pw-deep); font-weight: 700; vertical-align: top; }
+body.pwiz-ui .wrap .form-table td { padding: 16px 24px; }
+body.pwiz-ui .wrap .form-table tr + tr th, body.pwiz-ui .wrap .form-table tr + tr td { border-top: 1px solid #EEF2FA; }
+body.pwiz-ui .wrap .form-table .regular-text, body.pwiz-ui .wrap .form-table .large-text { max-width: 100%; }
+
+/* ---------- Quote screen ---------- */
+body.pwiz-ui .pwiz-statusrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 16px; }
+body.pwiz-ui fieldset.pwiz-line { border: 1px solid var(--pw-line); border-radius: 14px; background: #FAFCFF; padding: 14px 16px; }
+body.pwiz-ui .postbox .inside table { border-collapse: collapse; }
+body.pwiz-ui .postbox .inside table th { color: var(--pw-deep); }
+body.pwiz-ui #pwiz_details .pwiz-statusrow .button { min-height: 36px; line-height: 32px; padding: 0 16px; }
+
+/* ---------- Plain tables (Schedule, line items, follow-up) ---------- */
+body.pwiz-ui .wrap table.widefat { border: 1px solid var(--pw-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: var(--pw-shadow); background: #fff; }
+body.pwiz-ui .wrap table.widefat thead th { background: #EEF3FF; color: var(--pw-deep); font-weight: 700; border-bottom: 1px solid var(--pw-line); }
+body.pwiz-ui .wrap table.widefat td { border-bottom: 1px solid #EEF2FA; }
+body.pwiz-ui .wrap table.widefat tr:last-child td { border-bottom: 0; }
+body.pwiz-ui .wrap table.widefat.striped > tbody > :nth-child(odd) { background: #fff; }
+body.pwiz-ui .wrap table.widefat.striped > tbody > :nth-child(even) { background: #F8FAFF; }
+
+/* ---------- Setup checklist (also usable without the skin: the plain look is a white box with a colored edge) ---------- */
+.pwiz-check { background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #dba617; padding: 12px 16px; margin: 12px 0; }
+.pwiz-check--ok { border-left-color: #00a32a; }
+body.pwiz-ui .wrap .pwiz-check { border: 1px solid var(--pw-line); border-left: 4px solid var(--pw-warn); border-radius: 0 16px 16px 0; padding: 14px 24px 16px; box-shadow: var(--pw-shadow); max-width: 1000px; }
+body.pwiz-ui .wrap .pwiz-check--ok { border-left-color: var(--pw-ok); }
+body.pwiz-ui .wrap .pwiz-check h2 { margin-top: 0; }
+
+/* ---------- Lists (All quotes) ---------- */
+body.pwiz-ui .wp-list-table { border: 1px solid var(--pw-line); border-radius: 16px; border-collapse: separate; border-spacing: 0; overflow: hidden; box-shadow: var(--pw-shadow); background: #fff; }
+body.pwiz-ui .wp-list-table thead th, body.pwiz-ui .wp-list-table thead td { background: #EEF3FF; color: var(--pw-deep); font-weight: 700; border-bottom: 1px solid var(--pw-line); }
+body.pwiz-ui .wp-list-table thead th a, body.pwiz-ui .wp-list-table thead th span { color: var(--pw-deep); }
+body.pwiz-ui .wp-list-table tbody tr:hover { background: #F8FAFF; }
+body.pwiz-ui .wp-list-table.striped > tbody > :nth-child(odd) { background: #fff; }
+body.pwiz-ui .wp-list-table.striped > tbody > tr:hover { background: #F8FAFF; }
+body.pwiz-ui .wp-list-table td, body.pwiz-ui .wp-list-table th { border-bottom: 1px solid #EEF2FA; }
+body.pwiz-ui .tablenav .button, body.pwiz-ui .subsubsub a { font-weight: 600; }
+body.pwiz-ui .subsubsub a.current { color: var(--pw-deep); }
+
+/* ---------- Status tags ---------- */
+.pwiz-tag { display: inline-block; padding: 3px 11px; border-radius: 999px; font: 700 12px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; letter-spacing: .02em; white-space: nowrap; background: #ECEFF4; color: #4A5568; }
+.pwiz-tag--pending_review { background: #FFF1D6; color: #7A4F00; }
+.pwiz-tag--sent { background: #E1ECFF; color: #174BB0; }
+.pwiz-tag--accepted { background: #DDF3E7; color: #14703F; }
+.pwiz-tag--contacted { background: #DDF3F8; color: #00596E; }
+.pwiz-tag--won { background: #14703F; color: #fff; }
+.pwiz-tag--review { background: #FCF0F1; color: #8A2424; margin-top: 4px; display: inline-block; }
+.pwiz-tag--declined, .pwiz-tag--lost { background: #ECEFF4; color: #4A5568; }
+
+/* ---------- Notices ---------- */
+body.pwiz-ui .notice, body.pwiz-ui div.updated, body.pwiz-ui div.error { border: 1px solid var(--pw-line); border-left-width: 4px; border-radius: 12px; box-shadow: none; padding-top: 2px; padding-bottom: 2px; }
+body.pwiz-ui .notice-info, body.pwiz-ui .notice-success { border-left-color: var(--pw-cobalt); }
+body.pwiz-ui .notice-warning { border-left-color: #D78A33; }
+
+/* ---------- Premium previews (free plugin) ---------- */
+body.pwiz-ui .pwiz-upsell { border-radius: 16px; max-width: 1000px; }
+body.pwiz-ui .pwiz-upsell .cta strong { font: 700 22px/1.2 var(--pw-font); color: var(--pw-deep); }
+body.pwiz-ui .pwiz-upsell .tag { background: var(--pw-cobalt); color: #fff; border-radius: 999px; padding: 4px 12px; letter-spacing: .08em; }
+body.pwiz-ui .pwiz-upsell .cta .button, body.pwiz-ui .pwiz-upsell .cta .button-primary { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; }
+
+/* ---------- Setup checklist and review bar ---------- */
+body.pwiz-ui .pwiz-review { border-radius: 14px; }
+body.pwiz-ui .wrap .card { border: 1px solid var(--pw-line); border-radius: 16px; box-shadow: var(--pw-shadow); max-width: 1000px; padding: 8px 24px 16px; }
+
+@media (prefers-reduced-motion: reduce) { body.pwiz-ui .wrap input[type=checkbox].pwiz-switch, body.pwiz-ui .wrap input[type=checkbox].pwiz-switch::before { transition: none; } }
+
+/* ---------- Setup wizard ---------- */
+body.pwiz-ui .pwiz-wiz .pwiz-stepof { display: none; color: var(--pw-slate); font-weight: 700; margin: 0 0 10px; }
+body.pwiz-ui .pwiz-wiz .pwiz-steps { display: flex; list-style: none; margin: 6px 0 26px; padding: 0; max-width: 980px; }
+body.pwiz-ui .pwiz-wiz .pwiz-step { flex: 1; position: relative; text-align: center; margin: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-step::before { content: ""; position: absolute; top: 20px; left: -50%; width: 100%; height: 3px; background: var(--pw-pale); z-index: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-step:first-child::before { display: none; }
+body.pwiz-ui .pwiz-wiz .pwiz-step.is-done::before, body.pwiz-ui .pwiz-wiz .pwiz-step.is-current::before { background: var(--pw-cobalt); }
+body.pwiz-ui .pwiz-wiz .pwiz-step a { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--pw-slate); font-weight: 700; }
+body.pwiz-ui .pwiz-wiz .pwiz-step .n { width: 42px; height: 42px; border-radius: 50%; background: #fff; border: 3px solid var(--pw-pale); display: grid; place-items: center; font: 800 18px/1 var(--pw-font); color: var(--pw-slate); }
+body.pwiz-ui .pwiz-wiz .pwiz-step.is-current .n { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; box-shadow: 0 0 0 5px rgba(31, 91, 214, .18); }
+body.pwiz-ui .pwiz-wiz .pwiz-step.is-done .n { background: var(--pw-cobalt); border-color: var(--pw-cobalt); color: #fff; }
+body.pwiz-ui .pwiz-wiz .pwiz-step.is-current .l { color: var(--pw-deep); }
+body.pwiz-ui .pwiz-wiz .pwiz-step a:focus-visible { outline: 3px solid var(--pw-light); outline-offset: 4px; border-radius: 12px; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__card { background: #fff; border: 1px solid var(--pw-line); border-radius: 18px; box-shadow: var(--pw-shadow); padding: 30px 34px; max-width: 980px; margin: 0 0 18px; }
+body.pwiz-ui .wrap h2.pwiz-wiz__title { font: 800 32px/1.15 var(--pw-font); color: var(--pw-deep); margin: 0 0 8px; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__intro { color: var(--pw-slate); font-size: 16px; max-width: 46em; margin: 0 0 18px; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__card .form-table { border: 0; box-shadow: none; border-radius: 0; max-width: none; margin: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__card .form-table th { padding-left: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__card .form-table td { padding-right: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #EEF2FA; }
+body.pwiz-ui .pwiz-wiz .pwiz-back { order: 1; }
+body.pwiz-ui .pwiz-wiz .pwiz-later { order: 2; }
+body.pwiz-ui .pwiz-wiz .pwiz-skip { order: 3; }
+body.pwiz-ui .pwiz-wiz .pwiz-go { order: 4; margin-left: auto; }
+body.pwiz-ui .pwiz-wiz .button-hero { min-height: 52px; line-height: 48px; padding: 0 36px; font-size: 16px; }
+body.pwiz-ui .pwiz-wiz .button-link { color: var(--pw-cobalt); font-weight: 600; text-decoration: underline; background: none; border: 0; cursor: pointer; padding: 0; }
+body.pwiz-ui .pwiz-wiz .button-link:hover { color: var(--pw-deep); }
+body.pwiz-ui .pwiz-wiz .pwiz-choices { display: grid; gap: 14px; margin: 6px 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-choices--grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+body.pwiz-ui .pwiz-wiz .pwiz-choice { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: start; border: 2px solid var(--pw-pale); border-radius: 16px; padding: 18px 20px; cursor: pointer; background: #fff; }
+body.pwiz-ui .pwiz-wiz .pwiz-choice input { grid-row: 1 / 3; margin-top: 4px; }
+body.pwiz-ui .pwiz-wiz .pwiz-choice .t { font: 700 22px/1.2 var(--pw-font); color: var(--pw-deep); }
+body.pwiz-ui .pwiz-wiz .pwiz-choice .d { grid-column: 2; color: var(--pw-slate); }
+body.pwiz-ui .pwiz-wiz .pwiz-choice:has(input:checked) { border-color: var(--pw-cobalt); background: rgba(31, 91, 214, .05); box-shadow: 0 0 0 3px rgba(31, 91, 214, .15); }
+body.pwiz-ui .pwiz-wiz .pwiz-choice:focus-within { outline: 3px solid var(--pw-light); outline-offset: 2px; }
+body.pwiz-ui .pwiz-wiz .pwiz-choices--tick { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+body.pwiz-ui .pwiz-wiz .pwiz-choices--tick .pwiz-choice { padding: 14px 18px; }
+body.pwiz-ui .pwiz-wiz .pwiz-choices--tick .pwiz-choice .t { font-size: 19px; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__card:has(input[name=preset][value=commercial]:checked) .pwiz-services { display: none; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__body h3 { margin: 22px 0 8px; }
+body.pwiz-ui .pwiz-wiz .pwiz-wiz__body > h3:first-child { margin-top: 4px; }
+body.pwiz-ui .pwiz-wiz .pwiz-gridwrap { position: relative; overflow-x: auto; margin: 10px 0 18px; }
+body.pwiz-ui .pwiz-wiz .pwiz-grid { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 640px; border: 1px solid var(--pw-line); border-radius: 14px; overflow: hidden; }
+body.pwiz-ui .pwiz-wiz .pwiz-grid th, body.pwiz-ui .pwiz-wiz .pwiz-grid td { padding: 12px 14px; border-bottom: 1px solid #EEF2FA; text-align: left; vertical-align: top; }
+body.pwiz-ui .pwiz-wiz .pwiz-grid tbody tr:last-child th, body.pwiz-ui .pwiz-wiz .pwiz-grid tbody tr:last-child td { border-bottom: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-grid thead th { background: #EEF3FF; color: var(--pw-deep); }
+body.pwiz-ui .pwiz-wiz .pwiz-grid tbody th { color: var(--pw-deep); width: 130px; }
+body.pwiz-ui .pwiz-wiz .pwiz-money { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+body.pwiz-ui .pwiz-wiz .pwiz-money input { width: 100%; max-width: 100px; }
+body.pwiz-ui .pwiz-wiz .pwiz-hint { display: block; color: var(--pw-slate); font-size: 12px; margin-top: 4px; line-height: 1.35; }
+body.pwiz-ui .pwiz-wiz .pwiz-bigcheck { width: 64px; height: 64px; border-radius: 50%; background: var(--pw-ok); color: #fff; display: grid; place-items: center; font-size: 34px; margin: 0 0 14px; }
+body.pwiz-ui .pwiz-wiz .pwiz-todo li { margin: 6px 0; font-weight: 600; }
+body.pwiz-ui .pwiz-wiz .pwiz-next { background: var(--pw-soft); border-radius: 14px; padding: 6px 22px 10px; margin: 18px 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-next ul { list-style: none; margin: 0; padding: 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-next li { margin: 12px 0; }
+body.pwiz-ui .pwiz-wiz .pwiz-adv { margin-top: 20px; }
+body.pwiz-ui .pwiz-wiz .pwiz-adv summary { cursor: pointer; font-weight: 700; color: var(--pw-deep); }
+body.pwiz-ui .pwiz-wiz .pwiz-quit { max-width: 980px; }
+@media (max-width: 782px) {
+	body.pwiz-ui .pwiz-wiz .pwiz-stepof { display: block; }
+	body.pwiz-ui .pwiz-wiz .pwiz-step .l { display: none; }
+	body.pwiz-ui .pwiz-wiz .pwiz-wiz__card { padding: 22px 18px; }
+	body.pwiz-ui .pwiz-wiz .pwiz-go { margin-left: 0; width: 100%; text-align: center; }
+	body.pwiz-ui .pwiz-wiz .pwiz-step .n { width: 34px; height: 34px; font-size: 15px; }
+	body.pwiz-ui .pwiz-wiz .pwiz-step::before { top: 16px; }
+}
+body.pwiz-ui .pwiz-ver{font-size:12px;opacity:.75;white-space:nowrap;margin-left:4px}
+@media (max-width:600px){body.pwiz-ui .pwiz-ver{display:none}}

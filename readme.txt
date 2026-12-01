@@ -4,7 +4,7 @@ Tags: quote, estimate, pressure washing, lead form, quote calculator
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.15
+Stable tag: 0.5.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -159,6 +159,13 @@ Yes. Name, email, phone, address, and a record of the customer's consent to be c
 6. The Dashboard: requests, quotes sent, quotes won and each step of the funnel (sample data).
 
 == Changelog ==
+
+= 0.5.16 (build 20261201.1) =
+* Settings is split into tabs: Company and emails, Prices, Form, Commercial bids, Analytics and tracking, and (in Premium) Connections. Saving on any tab keeps everything else, and you return to the same tab after saving.
+* Settings now lists the shortcode for each form: [washprowizard] (or [washprowizard flow="residential"]) for Residential and [washprowizard flow="commercial"] for Commercial.
+* Setup: the Connect tools step explains the Google Analytics events setting and what it adds, and the finish screen reminds you to turn it on if it is still off.
+* Saving Settings in the free copy no longer clears settings that only Premium shows (such as connection keys), when both copies are installed.
+* Tested up to WordPress 7.2.
 
 = 0.5.15 (build 20261117.1) =
 * Privacy: sending events to Google Analytics is now a separate opt-in setting, off by default ("Send form and call events to my Google Analytics"). Without it, nothing is sent to Google.

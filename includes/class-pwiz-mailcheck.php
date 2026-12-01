@@ -149,7 +149,7 @@ class PWiz_MailCheck {
 		$msg = 'none' === $st['kind']
 			? 'No SMTP mail plugin was found, so WordPress is probably sending with PHP mail. Many hosts block it and many inboxes send it to spam, which can stop your quote alerts and customer emails.'
 			: 'The last email was sent with PHP mail. Many hosts block it and many inboxes send it to spam, which can stop your quote alerts and customer emails.';
-		echo '<div class="notice notice-warning"><p><strong>Email may not be delivered.</strong> ' . esc_html( $msg ) . ' Connect an SMTP mail plugin, then <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings#pwiz-mail' ) ) . '">send a test email</a>.</p></div>';
+		echo '<div class="notice notice-warning"><p><strong>Email may not be delivered.</strong> ' . esc_html( $msg ) . ' Connect an SMTP mail plugin, then <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings&tab=company#pwiz-mail' ) ) . '">send a test email</a>.</p></div>';
 	}
 
 	/** The Send test email button and the recent-sends table, for the top of the Settings screen. */
@@ -191,7 +191,7 @@ class PWiz_MailCheck {
 			? 'Test email handed to WordPress mail for ' . $to . ', sent with ' . $via . '. Check that inbox now, and the spam folder. "Handed over" is not the same as "delivered".'
 			: 'The test email could not be sent to ' . $to . '. ' . ( ! empty( $e['err'] ) ? 'WordPress said: ' . $e['err'] : 'WordPress gave no reason.' ) . ' Connect an SMTP mail plugin and try again.';
 		set_transient( 'pwiz_mail_test', array( 'ok' => (bool) $ok, 'msg' => $msg ), 5 * MINUTE_IN_SECONDS );
-		wp_safe_redirect( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings#pwiz-mail' ) );
+		wp_safe_redirect( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings&tab=company#pwiz-mail' ) );
 		exit;
 	}
 }

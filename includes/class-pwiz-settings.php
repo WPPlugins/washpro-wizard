@@ -209,6 +209,21 @@ class PWiz_Settings {
 		wp_enqueue_media();
 		$js = "(function(){document.addEventListener('click',function(e){var b=e.target.closest('.pwiz-media-pick,.pwiz-media-clear');if(!b){return;}e.preventDefault();var id=b.getAttribute('data-for'),input=document.getElementById(id),img=document.querySelector('.pwiz-media-preview[data-for=\"'+id+'\"]'),clr=document.querySelector('.pwiz-media-clear[data-for=\"'+id+'\"]');if(b.classList.contains('pwiz-media-clear')){input.value='';img.style.display='none';img.removeAttribute('src');clr.hidden=true;return;}var f=wp.media({title:'Choose your logo',button:{text:'Use this logo'},library:{type:'image'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON();input.value=a.id;var u=(a.sizes&&a.sizes.medium)?a.sizes.medium.url:a.url;img.src=u;img.style.display='block';clr.hidden=false;});f.open();});})();";
 		wp_add_inline_script( 'media-editor', $js );
+		if ( false !== strpos( (string) $hook, 'washprowizard-settings' ) ) {
+			wp_add_inline_script( 'media-editor', self::tabs_script() );
+		}
+	}
+
+	/** Switches Settings tabs without reloading, keeps the tab after a save, and opens a tab holding a field the browser rejected. */
+	private static function tabs_script() {
+		return "(function(){function go(){var tabs=document.querySelectorAll('.pwiz-tabs .nav-tab'),ref=document.querySelector('.pwiz-referer');if(!tabs.length){return;}"
+			. "function show(t){tabs.forEach(function(a){var on=a.getAttribute('data-tab')===t;a.classList.toggle('nav-tab-active',on);if(on){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}});"
+			. "document.querySelectorAll('.pwiz-pane').forEach(function(p){p.hidden=p.getAttribute('data-tab')!==t;});"
+			. "if(ref){ref.value=ref.value.replace(/([?&]tab=)[^&]*/,'$1'+t);}"
+			. "try{var u=new URL(window.location.href);u.searchParams.set('tab',t);u.searchParams.delete('settings-updated');history.replaceState(null,'',u.toString());}catch(e){}}"
+			. "tabs.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();show(a.getAttribute('data-tab'));});});"
+			// A field the browser rejects on a hidden tab: open that tab so the owner can see it.
+			. "document.addEventListener('invalid',function(e){var p=e.target.closest&&e.target.closest('.pwiz-pane');if(p&&p.hidden){show(p.getAttribute('data-tab'));}},true);}if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',go);}else{go();}})();";
 	}
 
 	/** The logo for emails and quote pages: the image chosen in Settings, else an https address from an add-on. Secure addresses only. */
@@ -306,6 +321,11 @@ class PWiz_Settings {
 					$out[ $k ] = sanitize_text_field( $v );
 			}
 		}
+		// 0.5.16: keep saved values this copy does not show (for example Premium keys when the free copy saves),
+		// so saving in one copy never erases the other's settings.
+		if ( is_array( $saved ) ) {
+			$out += array_diff_key( $saved, self::fields() );
+		}
 		return $out;
 	}
 
@@ -321,9 +341,74 @@ class PWiz_Settings {
 	}
 
 	/** The settings tables. Shared by the Settings screen and the setup steps ($only limits it to those field keys). */
-	public static function render_fields( $skip = array(), $inject = array(), $only = null ) {
+	/**
+	 * 0.5.16: the Settings screen is split into tabs. Each section heading belongs to one tab; a heading an add-on adds
+	 * without a tab goes under Connections. Every field is still in the one form, so saving any tab keeps the others.
+	 */
+	public static function tabs() {
+		$all  = array(
+			'company'     => 'Company and emails',
+			'prices'      => 'Prices',
+			'form'        => 'Form',
+			'bids'        => 'Commercial bids',
+			'analytics'   => 'Analytics and tracking',
+			'connections' => 'Connections',
+		);
+		$used = array();
+		foreach ( self::fields() as $k => $f ) {
+			if ( 'heading' === $f[1] ) {
+				$used[ self::tab_for( $k ) ] = true;
+			}
+		}
+		return array_intersect_key( $all, $used ); // A tab with nothing on it (Connections in the free plugin) is left out.
+	}
+
+	public static function tab_for( $heading_key ) {
+		$map = (array) apply_filters(
+			'pwiz_settings_tab_map',
+			array(
+				'h_business' => 'company',
+				'h_ack'      => 'company',
+				'h_data'     => 'company',
+				'h_pricing'  => 'prices',
+				'h_sizes'    => 'prices',
+				'h_routing'  => 'form',
+				'h_suggest'  => 'form',
+				'h_look'     => 'form',
+				'h_reviews'  => 'form',
+				'h_bid'      => 'bids',
+				'h_source'   => 'analytics',
+				'h_ga4'      => 'analytics',
+				// Premium sections.
+				'h_followup'        => 'company',
+				'h_premium_email'   => 'company',
+				'h_premium_sat'     => 'prices',
+				'h_premium_home'    => 'prices',
+				'h_sqft'            => 'prices',
+				'h_premium_booking' => 'form',
+				'h_premium_look'    => 'form',
+				'h_premium_words'   => 'form',
+				'h_premium_css'     => 'form',
+				'h_premium_data'    => 'analytics',
+				'h_hcp'             => 'connections',
+				'h_webhook'         => 'connections',
+			)
+		);
+		return $map[ $heading_key ] ?? 'connections';
+	}
+
+	/** The tab to open: the one in the address (after a save, too), else the first. */
+	public static function current_tab() {
+		$t = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification -- only picks which tab is shown.
+		$tabs = self::tabs();
+		return isset( $tabs[ $t ] ) ? $t : (string) array_key_first( $tabs );
+	}
+
+	public static function render_fields( $skip = array(), $inject = array(), $only = null, $tabbed = false ) {
 		$vals  = self::get();
 		$saved = get_option( self::OPTION, array() );
+		$pane  = false;
+		$cur   = $tabbed ? self::current_tab() : '';
 		// One table (one card) per section: a heading closes the table before it and opens a new one after it.
 		$open  = false;
 		$begin = function () use ( &$open ) {
@@ -349,6 +434,16 @@ class PWiz_Settings {
 				if ( $open ) {
 					echo '</table>';
 					$open = false;
+				}
+				if ( $tabbed ) {
+					$tab = self::tab_for( $k );
+					if ( $pane !== $tab ) {
+						if ( false !== $pane ) {
+							echo '</div>';
+						}
+						echo '<div class="pwiz-pane" data-tab="' . esc_attr( $tab ) . '"' . ( $tab === $cur ? '' : ' hidden' ) . '>';
+						$pane = $tab;
+					}
 				}
 				echo '<h2 class="pwiz-section">' . esc_html( $f[0] ) . '</h2>';
 				continue;
@@ -402,11 +497,14 @@ class PWiz_Settings {
 		if ( $open ) {
 			echo '</table>';
 		}
+		if ( false !== $pane ) {
+			echo '</div>';
+		}
 	}
 
 	public static function page() {
-		$vals  = self::get();
-		$saved = get_option( self::OPTION, array() );
+		$cur  = self::current_tab();
+		$base = admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings' );
 
 		echo '<div class="wrap"><h1>WashProWizard settings</h1>';
 		settings_errors(); // "Settings saved." after a save, and an error banner when a value was rejected.
@@ -422,17 +520,40 @@ class PWiz_Settings {
 			}
 		}
 
-		PWiz_MailCheck::panel();
-		PWiz_GA4::panel();
+		// Tabs are ordinary links, so they work without scripts; the script below switches tabs without reloading.
+		echo '<nav class="nav-tab-wrapper pwiz-tabs" aria-label="Settings sections">';
+		foreach ( self::tabs() as $key => $label ) {
+			echo '<a href="' . esc_url( add_query_arg( 'tab', $key, $base ) ) . '" class="nav-tab' . ( $key === $cur ? ' nav-tab-active' : '' ) . '" data-tab="' . esc_attr( $key ) . '"' . ( $key === $cur ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
+		}
+		echo '</nav>';
 
-		echo '<form method="post" action="options.php">';
+		echo '<div class="pwiz-pane" data-tab="company"' . ( 'company' === $cur ? '' : ' hidden' ) . '>';
+		PWiz_MailCheck::panel();
+		echo '</div><div class="pwiz-pane" data-tab="analytics"' . ( 'analytics' === $cur ? '' : ' hidden' ) . '>';
+		PWiz_GA4::panel();
+		echo '</div>';
+
+		echo '<form method="post" action="options.php" class="pwiz-settings-form">';
 		settings_fields( 'washprowizard' );
-		self::render_fields();
+		echo '<input type="hidden" name="_wp_http_referer" value="' . esc_attr( add_query_arg( 'tab', $cur, remove_query_arg( 'settings-updated', $base ) ) ) . '" class="pwiz-referer">';
+		self::render_fields( array(), array(), null, true );
 		submit_button();
 		echo '</form>';
 
-		do_action( 'pwiz_settings_after_form' ); // Add-ons print their own tools here (for example, connection tests).
+		do_action( 'pwiz_settings_after_form' ); // Add-ons print their own tools here (for example, connection tests). Shown under every tab.
 
-		echo '<p>Add the quote form to any page with the shortcode <code>[washprowizard]</code>.</p></div>';
+		$mode = self::mode();
+		echo '<div class="pwiz-shortcodes"><h2>Put the form on a page</h2>';
+		if ( 'off' === $mode ) {
+			echo '<p>Residential form: <code>[washprowizard]</code></p>';
+		} elseif ( 'commercial' === $mode ) {
+			echo '<p>Commercial form: <code>[washprowizard]</code> (everyone gets the Commercial questions)</p>';
+		} else {
+			echo '<p>Residential form: <code>[washprowizard]</code> or <code>[washprowizard flow="residential"]</code><br>Commercial form: <code>[washprowizard flow="commercial"]</code></p>';
+			echo '<p class="description">Each shortcode can go on as many pages as you like, for example the matching form on each service page.</p>';
+		}
+		echo '</div>';
+
+		echo '</div>';
 	}
 }

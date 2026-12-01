@@ -252,3 +252,12 @@ body.pwiz-ui .pwiz-wiz .pwiz-quit { max-width: 980px; }
 }
 body.pwiz-ui .pwiz-ver{font-size:12px;opacity:.75;white-space:nowrap;margin-left:4px}
 @media (max-width:600px){body.pwiz-ui .pwiz-ver{display:none}}
+
+/* 0.5.16: Settings tabs and the Analytics note in Setup. */
+body.pwiz-ui .pwiz-tabs { margin: 8px 0 18px; }
+body.pwiz-ui .pwiz-tabs .nav-tab { border-radius: 8px 8px 0 0; }
+body.pwiz-ui .pwiz-tabs .nav-tab-active { background: #fff; color: var(--pw-ink); border-bottom-color: #fff; }
+body.pwiz-ui .pwiz-pane[hidden] { display: none !important; }
+body.pwiz-ui .pwiz-shortcodes { margin-top: 24px; }
+body.pwiz-ui .pwiz-wiz__card .pwiz-note { background: rgba(31, 91, 214, .06); border-left: 4px solid var(--pw-cobalt); border-radius: 0 12px 12px 0; padding: 4px 18px; margin: 0 0 16px; color: var(--pw-ink); }
+@media (max-width: 782px) { body.pwiz-ui .pwiz-tabs .nav-tab { margin-bottom: 4px; } }

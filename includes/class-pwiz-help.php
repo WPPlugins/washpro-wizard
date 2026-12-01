@@ -61,7 +61,7 @@ class PWiz_Help {
 		echo '<h3>Updating to a new version</h3>';
 		echo '<p>Upload the new zip under Plugins, Add New, Upload Plugin, then click <strong>Replace current with uploaded</strong>. Your quotes and settings stay put.</p>';
 		echo '<h3>Removing an old or extra copy</h3>';
-		echo '<p>WashPro Wizard Free and Premium share the same quotes and settings. Before you delete any copy, open <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings#pwiz_delete_data' ) ) . '">Settings, Your data</a> and make sure <strong>Delete all WashProWizard data when the plugin is deleted</strong> is off. If it is on, deleting any copy erases your quotes and settings for every copy.</p>';
+		echo '<p>WashPro Wizard Free and Premium share the same quotes and settings. Before you delete any copy, open <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings&tab=company#pwiz_delete_data' ) ) . '">Settings, Your data</a> and make sure <strong>Delete all WashProWizard data when the plugin is deleted</strong> is off. If it is on, deleting any copy erases your quotes and settings for every copy.</p>';
 		echo '<p>Moving from Free to Premium? Install and activate Premium first, check that your quotes are there, and then delete Free.</p></div>';
 
 		echo '<div id="pwiz-help-ga4">' . wp_kses( $ga4, $kses ) . '</div>';

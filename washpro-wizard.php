@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       WashPro Wizard
  * Description:       Turn website visitors into priced quote requests for pressure washing. Customers give an address and choose services, you size the property from one email, your own prices fill in, and you approve every quote.
- * Version:           0.5.15
+ * Version:           0.5.16
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Why People Click
@@ -154,8 +154,8 @@ if ( ! function_exists( 'pwiz_fs' ) ) {
 }
 
 
-define( 'PWIZ_VERSION', '0.5.15' );
-define( 'PWIZ_BUILD', '20261117.1' ); // Changes with every build, so the build can be told apart even when the version number is the same.
+define( 'PWIZ_VERSION', '0.5.16' );
+define( 'PWIZ_BUILD', '20261201.1' ); // Changes with every build, so the build can be told apart even when the version number is the same.
 define( 'PWIZ_EDITION', file_exists( plugin_dir_path( __FILE__ ) . 'includes/class-pwiz-license__premium_only.php' ) ? 'Premium' : 'Free' );
 define( 'PWIZ_FILE', __FILE__ );
 define( 'PWIZ_DIR', plugin_dir_path( __FILE__ ) );

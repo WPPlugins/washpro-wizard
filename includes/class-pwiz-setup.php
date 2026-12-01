@@ -305,7 +305,7 @@ class PWiz_Setup {
 			'connect'    => array(
 				'label'    => 'Connect tools',
 				'title'    => 'Connect your other tools',
-				'intro'    => 'Optional. Send each new request to the tools you already use. You can do this later in Settings, and there are step-by-step guides on our website.',
+				'intro'    => 'Optional. Turn on Google Analytics events and send each new request to the tools you already use. You can do this later in Settings, and there are step-by-step guides on our website.',
 				'optional' => true,
 			),
 		);
@@ -791,6 +791,8 @@ class PWiz_Setup {
 				echo '<p>' . ( 'both' === $who ? 'Shortcodes: <code>[washprowizard]</code> for Residential and <code>[washprowizard flow="commercial"]</code> for Commercial' : ( 'commercial' === $who ? 'Shortcode: <code>[washprowizard]</code> (everyone gets the Commercial questions)' : 'Shortcode: <code>[washprowizard]</code>' ) ) . '</p><p class="description">Visitors will not see the form until your company details' . ( 'commercial' === $who ? '' : ' and prices' ) . ' are in. Quotes go to your email for approval, so nothing reaches a customer until you say so.</p>'; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed text.
 				break;
 			case 'connect':
+				// 0.5.16: Analytics events are off until the owner ticks them, so say plainly what ticking them gives.
+				echo '<div class="pwiz-note"><p><strong>Google Analytics.</strong> If your site already has Google Analytics (through Site Kit, Tag Manager or a Google tag), tick <strong>Send form and call events to my Google Analytics</strong> below. Analytics will then show each step of the form, every finished request (<code>lead_captured</code>) and phone clicks, and you can use <code>lead_captured</code> as a conversion in Google Ads. It stays off until you tick it, and nothing is sent for visitors who ask not to be tracked.</p></div>';
 				PWiz_Settings::render_fields( array(), array(), self::step_fields( 'connect' ) );
 				break;
 		}
@@ -854,6 +856,9 @@ class PWiz_Setup {
 			echo '<div class="pwiz-next"><h3>What to do next</h3><ul>';
 			echo '<li><strong>Try your form.</strong> ' . ( $links ? implode( ' or ', $links ) . ' and send yourself a test request.' : 'Add <code>[washprowizard]</code> to a page and send yourself a test request.' ) . ' The quote goes to your email, so nothing reaches a customer until you send it.</li>'; // phpcs:ignore WordPress.Security.EscapeOutput -- the links are escaped above.
 			echo '<li><strong>Watch it work.</strong> The <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=' . PWiz_Dashboard::SLUG ) ) . '">Dashboard</a> shows every request, where it came from and what happened to it. You can make it your start screen from there.</li>';
+			if ( ! PWiz_Form::ga_on() ) {
+				echo '<li><strong>See it in Google Analytics.</strong> Tick <em>Send form and call events to my Google Analytics</em> in <a href="' . esc_url( admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings&tab=analytics' ) ) . '">Settings, Analytics and tracking</a>, so form steps and finished requests show up in Google Analytics and can count as Google Ads conversions.</li>';
+			}
 			echo '<li><strong>Learn the rest.</strong> The <a href="' . esc_url( PWiz_AdminUI::help_url() ) . '" target="_blank" rel="noopener">help pages</a> walk through quotes, bids and reports.</li>';
 			echo '</ul></div>';
 		}

@@ -39,7 +39,7 @@ class PWiz_Copies {
 	}
 
 	private static function settings_link() {
-		return admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings#pwiz_delete_data' );
+		return admin_url( 'edit.php?post_type=pwiz_quote&page=washprowizard-settings&tab=company#pwiz_delete_data' );
 	}
 
 	private static function on_plugins_screen() {
